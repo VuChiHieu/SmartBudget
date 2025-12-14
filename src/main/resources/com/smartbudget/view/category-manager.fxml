@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smartbudget.controller.CategoryManagerController"
+      spacing="15"
+      style="-fx-background-color: white; -fx-padding: 20;"
+      prefWidth="800" prefHeight="600">
+
+    <!-- Title -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="📁 QUẢN LÝ DANH MỤC"
+               style="-fx-font-size: 20px; -fx-font-weight: bold;"
+               HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="closeButton"
+                text="✖ Đóng"
+                onAction="#handleClose"
+                style="-fx-background-color: #E5E7EB;
+                      -fx-text-fill: #374151;
+                      -fx-font-weight: bold;
+                      -fx-padding: 8 16;
+                      -fx-background-radius: 5;
+                      -fx-cursor: hand;"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Tab Pane -->
+    <TabPane fx:id="categoryTabPane" VBox.vgrow="ALWAYS">
+
+        <!-- Expense Tab -->
+        <Tab fx:id="expenseTab" text="💸 Chi tiêu" closable="false">
+            <VBox spacing="10" style="-fx-padding: 10;">
+
+                <!-- Add Button -->
+                <Button fx:id="addExpenseButton"
+                        text="➕ Thêm danh mục chi tiêu"
+                        onAction="#handleAddExpense"
+                        style="-fx-background-color: #EF4444;
+                              -fx-text-fill: white;
+                              -fx-font-weight: bold;
+                              -fx-padding: 10 20;
+                              -fx-background-radius: 5;
+                              -fx-cursor: hand;"/>
+
+                <!-- Table -->
+                <TableView fx:id="expenseTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="expenseIconColumn"
+                                     text="Icon"
+                                     prefWidth="60"/>
+                        <TableColumn fx:id="expenseNameColumn"
+                                     text="Tên danh mục"
+                                     prefWidth="200"/>
+                        <TableColumn fx:id="expenseColorColumn"
+                                     text="Màu sắc"
+                                     prefWidth="100"/>
+                        <TableColumn fx:id="expenseCountColumn"
+                                     text="Số giao dịch"
+                                     prefWidth="120"/>
+                        <TableColumn fx:id="expenseActionColumn"
+                                     text="Thao tác"
+                                     prefWidth="200"/>
+                    </columns>
+
+                    <placeholder>
+                        <VBox alignment="CENTER" spacing="10" style="-fx-padding: 40;">
+                            <Label text="📭" style="-fx-font-size: 48px;"/>
+                            <Label text="Chưa có danh mục chi tiêu"
+                                   style="-fx-font-size: 16px; -fx-text-fill: #666666;"/>
+                        </VBox>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- Income Tab -->
+        <Tab fx:id="incomeTab" text="💵 Thu nhập" closable="false">
+            <VBox spacing="10" style="-fx-padding: 10;">
+
+                <!-- Add Button -->
+                <Button fx:id="addIncomeButton"
+                        text="➕ Thêm danh mục thu nhập"
+                        onAction="#handleAddIncome"
+                        style="-fx-background-color: #10B981;
+                              -fx-text-fill: white;
+                              -fx-font-weight: bold;
+                              -fx-padding: 10 20;
+                              -fx-background-radius: 5;
+                              -fx-cursor: hand;"/>
+
+                <!-- Table -->
+                <TableView fx:id="incomeTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="incomeIconColumn"
+                                     text="Icon"
+                                     prefWidth="60"/>
+                        <TableColumn fx:id="incomeNameColumn"
+                                     text="Tên danh mục"
+                                     prefWidth="200"/>
+                        <TableColumn fx:id="incomeColorColumn"
+                                     text="Màu sắc"
+                                     prefWidth="100"/>
+                        <TableColumn fx:id="incomeCountColumn"
+                                     text="Số giao dịch"
+                                     prefWidth="120"/>
+                        <TableColumn fx:id="incomeActionColumn"
+                                     text="Thao tác"
+                                     prefWidth="200"/>
+                    </columns>
+
+                    <placeholder>
+                        <VBox alignment="CENTER" spacing="10" style="-fx-padding: 40;">
+                            <Label text="📭" style="-fx-font-size: 48px;"/>
+                            <Label text="Chưa có danh mục thu nhập"
+                                   style="-fx-font-size: 16px; -fx-text-fill: #666666;"/>
+                        </VBox>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </Tab>
+    </TabPane>
+
+</VBox>

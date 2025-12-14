@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.smartbudget.controller.RegisterController"
+            prefHeight="600.0" prefWidth="400.0"
+            style="-fx-background-color: #f5f5f5;">
+
+    <VBox alignment="CENTER" spacing="20.0" AnchorPane.topAnchor="0"
+          AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0">
+
+        <padding>
+            <Insets top="30" right="40" bottom="30" left="40"/>
+        </padding>
+
+        <!-- Logo/Title -->
+        <VBox alignment="CENTER" spacing="10">
+            <Text text="📝" style="-fx-font-size: 48px;"/>
+            <Label text="Đăng ký tài khoản" styleClass="title-label">
+                <font>
+                    <Font name="System Bold" size="24.0"/>
+                </font>
+            </Label>
+            <Label text="Tạo tài khoản để bắt đầu quản lý tài chính"
+                   style="-fx-text-fill: #666666; -fx-font-size: 13px;"/>
+        </VBox>
+
+        <!-- Register Form -->
+        <VBox spacing="15.0" style="-fx-background-color: white;
+                                    -fx-background-radius: 10;
+                                    -fx-padding: 30;">
+
+            <!-- Username Field -->
+            <VBox spacing="5">
+                <Label text="Tên đăng nhập *" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="usernameField"
+                           promptText="3-20 ký tự, chỉ chữ, số và _"
+                           style="-fx-pref-height: 40; -fx-font-size: 14px;"/>
+            </VBox>
+
+            <!-- Email Field -->
+            <VBox spacing="5">
+                <Label text="Email *" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="emailField"
+                           promptText="email@example.com"
+                           style="-fx-pref-height: 40; -fx-font-size: 14px;"/>
+            </VBox>
+
+            <!-- Password Field -->
+            <VBox spacing="5">
+                <Label text="Mật khẩu *" style="-fx-font-weight: bold;"/>
+                <PasswordField fx:id="passwordField"
+                               promptText="Ít nhất 8 ký tự"
+                               style="-fx-pref-height: 40; -fx-font-size: 14px;"/>
+                <Label fx:id="passwordStrengthLabel"
+                       text=""
+                       style="-fx-text-fill: #666666; -fx-font-size: 12px;"/>
+            </VBox>
+
+            <!-- Confirm Password Field -->
+            <VBox spacing="5">
+                <Label text="Xác nhận mật khẩu *" style="-fx-font-weight: bold;"/>
+                <PasswordField fx:id="confirmPasswordField"
+                               promptText="Nhập lại mật khẩu"
+                               style="-fx-pref-height: 40; -fx-font-size: 14px;"/>
+            </VBox>
+
+            <!-- Terms & Conditions -->
+            <CheckBox fx:id="agreeTermsCheckbox"
+                      text="Tôi đồng ý với Điều khoản sử dụng và Chính sách bảo mật"
+                      wrapText="true"/>
+
+            <!-- Register Button -->
+            <Button fx:id="registerButton"
+                    text="Đăng ký"
+                    onAction="#handleRegister"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #10B981;
+                           -fx-text-fill: white;
+                           -fx-font-size: 16px;
+                           -fx-font-weight: bold;
+                           -fx-pref-height: 45;
+                           -fx-background-radius: 5;"/>
+
+            <!-- Back to Login Link -->
+            <HBox alignment="CENTER" spacing="5">
+                <Label text="Đã có tài khoản?"/>
+                <Hyperlink fx:id="loginLink"
+                           text="Đăng nhập ngay"
+                           onAction="#handleBackToLogin"
+                           style="-fx-text-fill: #3B82F6; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
+
+</AnchorPane>

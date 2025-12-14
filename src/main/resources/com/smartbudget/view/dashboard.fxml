@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.smartbudget.controller.DashboardController"
+            prefHeight="700.0" prefWidth="1000.0"
+            style="-fx-background-color: #f5f5f5;">
+
+    <!-- TOP: Header -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-background-color: #3B82F6; -fx-padding: 15;">
+
+            <!-- Logo & Title -->
+            <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                <Label text="SmartBudget"
+                       style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <Label text="Quản lý tài chính thông minh"
+                       style="-fx-text-fill: #E0E7FF; -fx-font-size: 12px;"/>
+            </VBox>
+
+            <!-- User Info -->
+            <HBox alignment="CENTER" spacing="15">
+                <!-- Notifications (TODO Phase 7) -->
+                <Button fx:id="notificationButton"
+                        text="THÔNG BÁO"
+                        onAction="#handleNotifications"
+                        style="-fx-background-color: rgba(255,255,255,0.2);
+                              -fx-text-fill: white;
+                              -fx-font-size: 12px;
+                              -fx-font-weight: bold;
+                              -fx-padding: 8 15;
+                              -fx-background-radius: 5;
+                              -fx-cursor: hand;"/>
+
+                <!-- User Info -->
+                <VBox alignment="CENTER_RIGHT">
+                    <Label fx:id="userNameLabel"
+                           text="User"
+                           style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                    <Label fx:id="lastLoginLabel"
+                           text="Last login: --"
+                           style="-fx-text-fill: #E0E7FF; -fx-font-size: 11px;"/>
+                </VBox>
+
+                <!-- Logout Button -->
+                <Button fx:id="logoutButton"
+                        text="ĐĂNG XUẤT"
+                        onAction="#handleLogout"
+                        style="-fx-background-color: #EF4444;
+                              -fx-text-fill: white;
+                              -fx-font-weight: bold;
+                              -fx-padding: 8 16;
+                              -fx-background-radius: 5;
+                              -fx-cursor: hand;"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- CENTER: Main Content -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background-color: transparent; -fx-background: transparent;">
+            <VBox spacing="20" style="-fx-padding: 20;">
+
+                <!-- SECTION 1: Summary Cards -->
+                <VBox spacing="15">
+                    <Label text="TỔNG QUAN THÁNG NÀY"
+                           style="-fx-font-size: 20px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #1F2937;
+                                  -fx-padding: 0 0 5 0;"/>
+
+                    <HBox spacing="15" alignment="CENTER">
+                        <!-- Card 1: Thu nhập -->
+                        <VBox alignment="CENTER" spacing="10"
+                              style="-fx-background-color: white;
+                                     -fx-background-radius: 10;
+                                     -fx-padding: 25;
+                                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);"
+                              HBox.hgrow="ALWAYS">
+                            <Label text="THU NHẬP"
+                                   style="-fx-font-size: 14px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #10B981;
+                                          -fx-background-color: #D1FAE5;
+                                          -fx-padding: 5 15;
+                                          -fx-background-radius: 5;"/>
+                            <Label fx:id="incomeLabel"
+                                   text="0 ₫"
+                                   style="-fx-font-size: 28px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #10B981;"/>
+                            <Label text="tháng này"
+                                   style="-fx-font-size: 12px; -fx-text-fill: #9CA3AF;"/>
+                        </VBox>
+
+                        <!-- Card 2: Chi tiêu -->
+                        <VBox alignment="CENTER" spacing="10"
+                              style="-fx-background-color: white;
+                                     -fx-background-radius: 10;
+                                     -fx-padding: 25;
+                                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);"
+                              HBox.hgrow="ALWAYS">
+                            <Label text="CHI TIÊU"
+                                   style="-fx-font-size: 14px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #EF4444;
+                                          -fx-background-color: #FEE2E2;
+                                          -fx-padding: 5 15;
+                                          -fx-background-radius: 5;"/>
+                            <Label fx:id="expenseLabel"
+                                   text="0 ₫"
+                                   style="-fx-font-size: 28px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #EF4444;"/>
+                            <Label text="tháng này"
+                                   style="-fx-font-size: 12px; -fx-text-fill: #9CA3AF;"/>
+                        </VBox>
+
+                        <!-- Card 3: Số dư -->
+                        <VBox alignment="CENTER" spacing="10"
+                              style="-fx-background-color: white;
+                                     -fx-background-radius: 10;
+                                     -fx-padding: 25;
+                                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);"
+                              HBox.hgrow="ALWAYS">
+                            <Label text="SỐ DƯ"
+                                   style="-fx-font-size: 14px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #3B82F6;
+                                          -fx-background-color: #DBEAFE;
+                                          -fx-padding: 5 15;
+                                          -fx-background-radius: 5;"/>
+                            <Label fx:id="balanceLabel"
+                                   text="0 ₫"
+                                   style="-fx-font-size: 28px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #3B82F6;"/>
+                            <Label text="hiện tại"
+                                   style="-fx-font-size: 12px; -fx-text-fill: #9CA3AF;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- SECTION 2: Quick Actions -->
+                <HBox spacing="15" alignment="CENTER">
+                    <Button fx:id="addIncomeButton"
+                            text="+ THÊM THU NHẬP"
+                            onAction="#handleAddIncome"
+                            style="-fx-background-color: #10B981;
+                                  -fx-text-fill: white;
+                                  -fx-font-size: 14px;
+                                  -fx-font-weight: bold;
+                                  -fx-padding: 15 30;
+                                  -fx-background-radius: 8;
+                                  -fx-cursor: hand;"
+                            HBox.hgrow="ALWAYS"
+                            maxWidth="Infinity"/>
+
+                    <Button fx:id="addExpenseButton"
+                            text="+ THÊM CHI TIÊU"
+                            onAction="#handleAddExpense"
+                            style="-fx-background-color: #EF4444;
+                                  -fx-text-fill: white;
+                                  -fx-font-size: 14px;
+                                  -fx-font-weight: bold;
+                                  -fx-padding: 15 30;
+                                  -fx-background-radius: 8;
+                                  -fx-cursor: hand;"
+                            HBox.hgrow="ALWAYS"
+                            maxWidth="Infinity"/>
+                </HBox>
+
+                <!-- SECTION 3: Recent Transactions -->
+                <VBox spacing="10"
+                      style="-fx-background-color: white;
+                             -fx-background-radius: 10;
+                             -fx-padding: 20;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                    <!-- Header -->
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="GIAO DỊCH GẦN ĐÂY"
+                               style="-fx-font-size: 18px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #1F2937;"
+                               HBox.hgrow="ALWAYS"/>
+
+                        <Button fx:id="viewAllButton"
+                                text="Xem tất cả →"
+                                onAction="#handleViewAllTransactions"
+                                style="-fx-background-color: transparent;
+                                      -fx-text-fill: #3B82F6;
+                                      -fx-font-weight: bold;
+                                      -fx-font-size: 14px;
+                                      -fx-cursor: hand;
+                                      -fx-underline: true;"/>
+                    </HBox>
+
+                    <!-- Separator -->
+                    <Separator/>
+
+                    <!-- Table -->
+                    <TableView fx:id="recentTransactionsTable"
+                               prefHeight="300"
+                               style="-fx-background-color: transparent;">
+                        <columns>
+                            <TableColumn fx:id="dateColumn"
+                                         text="Ngày"
+                                         prefWidth="100"/>
+                            <TableColumn fx:id="typeColumn"
+                                         text="Loại"
+                                         prefWidth="80"/>
+                            <TableColumn fx:id="categoryColumn"
+                                         text="Danh mục"
+                                         prefWidth="150"/>
+                            <TableColumn fx:id="amountColumn"
+                                         text="Số tiền"
+                                         prefWidth="150"/>
+                            <TableColumn fx:id="noteColumn"
+                                         text="Ghi chú"
+                                         prefWidth="250"/>
+                            <TableColumn fx:id="actionColumn"
+                                         text="Thao tác"
+                                         prefWidth="150"/>
+                        </columns>
+
+                        <!-- Placeholder when empty -->
+                        <placeholder>
+                            <VBox alignment="CENTER" spacing="15" style="-fx-padding: 40;">
+                                <Label text="📋" style="-fx-font-size: 48px;"/>
+                                <Label text="Chưa có giao dịch nào"
+                                       style="-fx-font-size: 16px;
+                                              -fx-font-weight: bold;
+                                              -fx-text-fill: #6B7280;"/>
+                                <Label text="Bấm nút bên trên để thêm giao dịch đầu tiên của bạn!"
+                                       style="-fx-font-size: 13px; -fx-text-fill: #9CA3AF;"/>
+                            </VBox>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- BOTTOM: Navigation -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="20"
+              style="-fx-background-color: white;
+                     -fx-padding: 15;
+                     -fx-border-color: #E5E7EB;
+                     -fx-border-width: 1 0 0 0;">
+
+            <Button fx:id="dashboardNavButton"
+                    text="🏠 DASHBOARD"
+                    style="-fx-background-color: #3B82F6;
+                          -fx-text-fill: white;
+                          -fx-font-weight: bold;
+                          -fx-padding: 10 25;
+                          -fx-font-size: 13px;
+                          -fx-background-radius: 5;"/>
+
+            <Button fx:id="categoriesNavButton"
+                    text="DANH MỤC"
+                    onAction="#handleManageCategories"
+                    style="-fx-background-color: #F3F4F6;
+                          -fx-text-fill: #374151;
+                          -fx-font-weight: bold;
+                          -fx-padding: 10 25;
+                          -fx-font-size: 13px;
+                          -fx-background-radius: 5;
+                          -fx-cursor: hand;"/>
+
+            <Button fx:id="recurringNavButton"
+                    text="ĐỊNH KỲ"
+                    onAction="#handleManageRecurring"
+                    style="-fx-background-color: #F3F4F6;
+                      -fx-text-fill: #374151;
+                      -fx-font-weight: bold;
+                      -fx-padding: 10 25;
+                      -fx-font-size: 13px;
+                      -fx-background-radius: 5;
+                      -fx-cursor: hand;"/>
+
+            <!-- Thêm vào sau recurringNavButton -->
+            <Button fx:id="budgetNavButton"
+                    text="NGÂN SÁCH"
+                    onAction="#handleManageBudget"
+                    style="-fx-background-color: #F3F4F6;
+                      -fx-text-fill: #374151;
+                      -fx-font-weight: bold;
+                      -fx-padding: 10 25;
+                      -fx-font-size: 13px;
+                      -fx-background-radius: 5;
+                      -fx-cursor: hand;"/>
+
+            <Button fx:id="statisticsNavButton"
+                    text="THỐNG KÊ"
+                    onAction="#handleStatistics"
+                    style="-fx-background-color: #F3F4F6;
+                      -fx-text-fill: #374151;
+                      -fx-font-weight: bold;
+                      -fx-padding: 10 25;
+                      -fx-font-size: 13px;
+                      -fx-background-radius: 5;
+                      -fx-cursor: hand;"/>
+
+            <Button fx:id="settingsNavButton"
+                    text="CÀI ĐẶT"
+                    onAction="#handleSettings"
+                    style="-fx-background-color: #F3F4F6;
+                          -fx-text-fill: #374151;
+                          -fx-font-weight: bold;
+                          -fx-padding: 10 25;
+                          -fx-font-size: 13px;
+                          -fx-background-radius: 5;
+                          -fx-cursor: hand;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

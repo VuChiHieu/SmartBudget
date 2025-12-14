@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.smartbudget.controller.SetupSecurityQuestionsController"
+            prefHeight="600.0" prefWidth="500.0"
+            style="-fx-background-color: #f5f5f5;">
+
+    <ScrollPane fitToWidth="true" fitToHeight="true"
+                style="-fx-background-color: transparent; -fx-background: transparent;"
+                AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <VBox alignment="TOP_CENTER" spacing="20.0" style="-fx-padding: 40;">
+
+            <!-- Header -->
+            <VBox alignment="CENTER" spacing="10">
+                <Text text="🔐" style="-fx-font-size: 48px;"/>
+                <Label text="Thiết Lập Câu Hỏi Bảo Mật"
+                       style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1F2937;">
+                    <font>
+                        <Font name="System Bold" size="24.0"/>
+                    </font>
+                </Label>
+                <Label text="Câu hỏi này sẽ giúp bạn khôi phục mật khẩu nếu quên"
+                       style="-fx-text-fill: #6B7280; -fx-font-size: 13px;"
+                       wrapText="true"
+                       alignment="CENTER"/>
+            </VBox>
+
+            <!-- Form Container -->
+            <VBox spacing="15.0"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 10;
+                         -fx-padding: 30;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                <!-- Question 1 -->
+                <VBox spacing="8">
+                    <Label text="Câu hỏi 1" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 13px;"/>
+                    <ComboBox fx:id="question1ComboBox"
+                              promptText="Chọn câu hỏi"
+                              maxWidth="Infinity"
+                              style="-fx-pref-height: 40; -fx-font-size: 13px;"/>
+
+                    <TextField fx:id="answer1Field"
+                               promptText="Nhập câu trả lời của bạn"
+                               style="-fx-pref-height: 40;
+                                      -fx-font-size: 13px;
+                                      -fx-border-color: #D1D5DB;
+                                      -fx-border-width: 1;
+                                      -fx-border-radius: 6;
+                                      -fx-background-radius: 6;
+                                      -fx-padding: 10;"/>
+
+                    <Label text="💡 Câu trả lời không phân biệt chữ hoa/thường"
+                           style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"/>
+                </VBox>
+
+                <!-- Separator -->
+                <Separator style="-fx-padding: 5 0;"/>
+
+                <!-- Question 2 -->
+                <VBox spacing="8">
+                    <Label text="Câu hỏi 2" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 13px;"/>
+                    <ComboBox fx:id="question2ComboBox"
+                              promptText="Chọn câu hỏi khác"
+                              maxWidth="Infinity"
+                              style="-fx-pref-height: 40; -fx-font-size: 13px;"/>
+
+                    <TextField fx:id="answer2Field"
+                               promptText="Nhập câu trả lời của bạn"
+                               style="-fx-pref-height: 40;
+                                      -fx-font-size: 13px;
+                                      -fx-border-color: #D1D5DB;
+                                      -fx-border-width: 1;
+                                      -fx-border-radius: 6;
+                                      -fx-background-radius: 6;
+                                      -fx-padding: 10;"/>
+
+                    <Label text="💡 Hãy chọn câu trả lời dễ nhớ nhưng khó đoán"
+                           style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"/>
+                </VBox>
+
+                <!-- Info Box -->
+                <VBox spacing="6"
+                      style="-fx-background-color: #EFF6FF;
+                             -fx-background-radius: 8;
+                             -fx-padding: 12;
+                             -fx-border-color: #BFDBFE;
+                             -fx-border-width: 1;
+                             -fx-border-radius: 8;">
+
+                    <Label text="ℹ Lưu ý quan trọng:"
+                           style="-fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: #1E40AF;"/>
+
+                    <Label text="• Câu trả lời phải có ít nhất 2 ký tự"
+                           style="-fx-font-size: 11px; -fx-text-fill: #1E40AF;"/>
+
+                    <Label text="• Không được để trống hoặc quá đơn giản"
+                           style="-fx-font-size: 11px; -fx-text-fill: #1E40AF;"/>
+
+                    <Label text="• Hãy nhớ câu trả lời để có thể khôi phục tài khoản"
+                           style="-fx-font-size: 11px; -fx-text-fill: #1E40AF;"/>
+                </VBox>
+
+                <!-- Status Label -->
+                <Label fx:id="statusLabel"
+                       text=""
+                       wrapText="true"
+                       style="-fx-font-size: 13px; -fx-padding: 10 0;"/>
+
+                <!-- Loading Indicator -->
+                <HBox alignment="CENTER">
+                    <ProgressIndicator fx:id="loadingIndicator"
+                                       prefWidth="35" prefHeight="35"
+                                       visible="false"/>
+                </HBox>
+
+                <!-- Buttons -->
+                <HBox spacing="10" alignment="CENTER">
+                    <Button fx:id="saveButton"
+                            text="Lưu và Tiếp tục"
+                            onAction="#handleSave"
+                            defaultButton="true"
+                            style="-fx-background-color: #3B82F6;
+                                   -fx-text-fill: white;
+                                   -fx-font-size: 13px;
+                                   -fx-font-weight: bold;
+                                   -fx-pref-height: 42;
+                                   -fx-pref-width: 170;
+                                   -fx-background-radius: 6;
+                                   -fx-cursor: hand;">
+                        <font>
+                            <Font name="System Bold" size="13.0"/>
+                        </font>
+                    </Button>
+
+                    <Button fx:id="skipButton"
+                            text="Bỏ qua"
+                            onAction="#handleSkip"
+                            style="-fx-background-color: #F3F4F6;
+                                   -fx-text-fill: #6B7280;
+                                   -fx-font-size: 13px;
+                                   -fx-font-weight: bold;
+                                   -fx-pref-height: 42;
+                                   -fx-pref-width: 100;
+                                   -fx-background-radius: 6;
+                                   -fx-border-color: #D1D5DB;
+                                   -fx-border-width: 1;
+                                   -fx-border-radius: 6;
+                                   -fx-cursor: hand;">
+                        <font>
+                            <Font name="System Bold" size="13.0"/>
+                        </font>
+                    </Button>
+                </HBox>
+            </VBox>
+
+            <!-- Warning Box -->
+            <VBox spacing="4"
+                  style="-fx-background-color: #FEF3C7;
+                         -fx-background-radius: 8;
+                         -fx-padding: 12;
+                         -fx-border-color: #FCD34D;
+                         -fx-border-width: 1;
+                         -fx-border-radius: 8;">
+
+                <Label text="⚠ Bạn có thể bỏ qua bước này, nhưng nếu quên mật khẩu sẽ không thể tự khôi phục"
+                       style="-fx-font-size: 11px; -fx-text-fill: #78350F; -fx-font-weight: bold;"
+                       wrapText="true"/>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+
+</AnchorPane>

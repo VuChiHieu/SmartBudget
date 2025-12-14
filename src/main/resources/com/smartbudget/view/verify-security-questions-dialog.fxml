@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.smartbudget.controller.VerifySecurityQuestionsDialogController"
+            prefHeight="450.0" prefWidth="500.0"
+            style="-fx-background-color: #f5f5f5;">
+
+    <VBox alignment="TOP_CENTER" spacing="20.0"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
+          style="-fx-padding: 30;">
+
+        <!-- Header -->
+        <VBox alignment="CENTER" spacing="10">
+            <Text text="🔐" style="-fx-font-size: 48px;"/>
+            <Label text="Xác Thực Danh Tính"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1F2937;">
+                <font>
+                    <Font name="System Bold" size="22.0"/>
+                </font>
+            </Label>
+            <Label text="Trả lời câu hỏi bảo mật để tiếp tục"
+                   style="-fx-text-fill: #6B7280; -fx-font-size: 13px;"/>
+        </VBox>
+
+        <!-- Form Container -->
+        <VBox spacing="15.0"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 10;
+                     -fx-padding: 25;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);"
+              VBox.vgrow="ALWAYS">
+
+            <!-- Question 1 -->
+            <VBox spacing="8">
+                <Label fx:id="question1Label"
+                       text="Câu hỏi 1..."
+                       style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 13px;"
+                       wrapText="true"/>
+                <TextField fx:id="answer1Field"
+                           promptText="Nhập câu trả lời"
+                           style="-fx-pref-height: 40;
+                                  -fx-font-size: 13px;
+                                  -fx-border-color: #D1D5DB;
+                                  -fx-border-width: 1;
+                                  -fx-border-radius: 6;
+                                  -fx-background-radius: 6;
+                                  -fx-padding: 10;"/>
+            </VBox>
+
+            <!-- Question 2 -->
+            <VBox spacing="8">
+                <Label fx:id="question2Label"
+                       text="Câu hỏi 2..."
+                       style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 13px;"
+                       wrapText="true"/>
+                <TextField fx:id="answer2Field"
+                           promptText="Nhập câu trả lời"
+                           style="-fx-pref-height: 40;
+                                  -fx-font-size: 13px;
+                                  -fx-border-color: #D1D5DB;
+                                  -fx-border-width: 1;
+                                  -fx-border-radius: 6;
+                                  -fx-background-radius: 6;
+                                  -fx-padding: 10;"/>
+            </VBox>
+
+            <Label text="💡 Câu trả lời không phân biệt chữ hoa/thường"
+                   style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"/>
+
+            <!-- Info Box -->
+            <VBox spacing="6"
+                  style="-fx-background-color: #FEF3C7;
+                         -fx-background-radius: 8;
+                         -fx-padding: 12;
+                         -fx-border-color: #FCD34D;
+                         -fx-border-width: 1;
+                         -fx-border-radius: 8;">
+
+                <Label text="⚠ Yêu cầu xác thực:"
+                       style="-fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: #92400E;"/>
+
+                <Label text="Để bảo mật tài khoản, bạn cần trả lời đúng câu hỏi bảo mật hiện tại trước khi thay đổi"
+                       style="-fx-font-size: 11px; -fx-text-fill: #78350F;"
+                       wrapText="true"/>
+            </VBox>
+
+            <!-- Status Label -->
+            <Label fx:id="statusLabel"
+                   text=""
+                   wrapText="true"
+                   style="-fx-font-size: 12px; -fx-padding: 8 0;"/>
+
+            <!-- Loading -->
+            <HBox alignment="CENTER">
+                <ProgressIndicator fx:id="loadingIndicator"
+                                   prefWidth="30" prefHeight="30"
+                                   visible="false"/>
+            </HBox>
+
+            <!-- Buttons -->
+            <HBox spacing="10" alignment="CENTER">
+                <Button fx:id="verifyButton"
+                        text="Xác Thực"
+                        onAction="#handleVerify"
+                        defaultButton="true"
+                        style="-fx-background-color: #10B981;
+                               -fx-text-fill: white;
+                               -fx-font-size: 13px;
+                               -fx-font-weight: bold;
+                               -fx-pref-height: 40;
+                               -fx-pref-width: 140;
+                               -fx-background-radius: 6;
+                               -fx-cursor: hand;">
+                    <font>
+                        <Font name="System Bold" size="13.0"/>
+                    </font>
+                </Button>
+
+                <Button fx:id="cancelButton"
+                        text="Hủy"
+                        onAction="#handleCancel"
+                        style="-fx-background-color: #F3F4F6;
+                               -fx-text-fill: #374151;
+                               -fx-font-size: 13px;
+                               -fx-font-weight: bold;
+                               -fx-pref-height: 40;
+                               -fx-pref-width: 100;
+                               -fx-background-radius: 6;
+                               -fx-border-color: #D1D5DB;
+                               -fx-border-width: 1;
+                               -fx-border-radius: 6;
+                               -fx-cursor: hand;">
+                    <font>
+                        <Font name="System Bold" size="13.0"/>
+                    </font>
+                </Button>
+            </HBox>
+        </VBox>
+
+    </VBox>
+
+</AnchorPane>

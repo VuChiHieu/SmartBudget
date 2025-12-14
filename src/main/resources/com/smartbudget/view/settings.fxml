@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smartbudget.controller.SettingsController"
+      prefWidth="650" prefHeight="700"
+      spacing="0"
+      styleClass="settings-root"
+      style="-fx-background-color: #F3F4F6;">
+
+    <!-- HEADER -->
+    <HBox alignment="CENTER_LEFT" spacing="15"
+          style="-fx-background-color: #3B82F6; -fx-padding: 20;">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="⚙ CÀI ĐẶT"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Tùy chỉnh ứng dụng theo sở thích của bạn"
+                   style="-fx-font-size: 12px; -fx-text-fill: #DBEAFE;"/>
+        </VBox>
+        <Button fx:id="closeButton"
+                text="✕ Đóng"
+                onAction="#handleClose"
+                style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;
+                       -fx-cursor: hand;"/>
+    </HBox>
+
+    <!-- CONTENT -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background-color: transparent; -fx-background: transparent;">
+        <VBox spacing="20" style="-fx-padding: 20;">
+
+            <!-- CARD 1: THÔNG TIN TÀI KHOẢN -->
+            <VBox spacing="10" styleClass="settings-card"
+                  style="-fx-background-color: white; -fx-background-radius: 10;
+                         -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                <Label text="👤 THÔNG TIN TÀI KHOẢN"
+                       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #3B82F6;"/>
+                <Separator/>
+
+                <HBox spacing="20" alignment="CENTER_LEFT">
+                    <!-- Avatar placeholder -->
+                    <VBox alignment="CENTER" spacing="5"
+                          style="-fx-background-color: #DBEAFE; -fx-background-radius: 50;
+                                 -fx-padding: 20; -fx-min-width: 80; -fx-min-height: 80;">
+                        <Label text="👤" style="-fx-font-size: 32px;"/>
+                    </VBox>
+
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label fx:id="userNameLabel" text="User Name"
+                               style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1F2937;"/>
+                        <Label fx:id="userEmailLabel" text="email@example.com"
+                               style="-fx-font-size: 13px; -fx-text-fill: #6B7280;"/>
+                        <Label fx:id="userIdLabel" text="ID: 1"
+                               style="-fx-font-size: 11px; -fx-text-fill: #9CA3AF;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- CARD 2: GIAO DIỆN -->
+            <VBox spacing="15" styleClass="settings-card"
+                  style="-fx-background-color: white; -fx-background-radius: 10;
+                         -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                <Label text="🎨 GIAO DIỆN"
+                       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #3B82F6;"/>
+                <Separator/>
+
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="Chủ đề:" prefWidth="150" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="themeComboBox" prefWidth="200"/>
+                    <Label text="Áp dụng ngay khi chọn" style="-fx-text-fill: #9CA3AF; -fx-font-size: 11px;"/>
+                </HBox>
+
+                <!-- ✅ DÒNG GHI CHÚ VỀ DARK THEME -->
+                <HBox spacing="8" alignment="CENTER_LEFT"
+                      style="-fx-background-color: #FEF3C7; -fx-padding: 10 12; -fx-background-radius: 6;
+                             -fx-border-color: #FCD34D; -fx-border-width: 1; -fx-border-radius: 6; -fx-margin-top: 10;">
+                    <Label text="⚠" style="-fx-font-size: 14px;"/>
+                    <Label text="Chế độ tối đang trong quá trình phát triển, sẽ được cập nhật tính năng đầy đủ trong phiên bản tiếp theo"
+                           style="-fx-text-fill: #92400E; -fx-font-size: 11px;"
+                           wrapText="true" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+
+            <!-- CARD 3: ĐỊNH DẠNG HỆ THỐNG CỐ ĐỊNH -->
+            <VBox spacing="12" styleClass="settings-card"
+                  style="-fx-background-color: white; -fx-background-radius: 10;
+                         -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                <Label text="📝 ĐỊNH DẠNG HỆ THỐNG"
+                       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #3B82F6;"/>
+                <Separator/>
+
+                <!-- Info Banner -->
+                <HBox spacing="10" alignment="CENTER_LEFT"
+                      style="-fx-background-color: #EFF6FF; -fx-padding: 10 15; -fx-background-radius: 8;
+                             -fx-border-color: #BFDBFE; -fx-border-width: 1; -fx-border-radius: 8;">
+                    <Label text="ℹ" style="-fx-font-size: 16px;"/>
+                    <Label text="Các cài đặt sau được cố định cho hệ thống Việt Nam"
+                           style="-fx-text-fill: #1E40AF; -fx-font-size: 12px;"
+                           wrapText="true" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <!-- Settings Grid -->
+                <GridPane hgap="20" vgap="12" style="-fx-padding: 10 0 0 0;">
+                    <!-- Row 1: Currency -->
+                    <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="💰" style="-fx-font-size: 18px;"/>
+                        <VBox spacing="2">
+                            <Label text="Đơn vị tiền tệ"
+                                   style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"/>
+                            <Label text="₫ Việt Nam Đồng (VND)"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #059669;"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Row 2: Language -->
+                    <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="🇻🇳" style="-fx-font-size: 18px;"/>
+                        <VBox spacing="2">
+                            <Label text="Ngôn ngữ"
+                                   style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"/>
+                            <Label text="Tiếng Việt"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #059669;"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Row 3: Date Format -->
+                    <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                        <Label text="📅" style="-fx-font-size: 18px;"/>
+                        <VBox spacing="2">
+                            <Label text="Định dạng ngày"
+                                   style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"/>
+                            <Label text="Ngày/Tháng/Năm (DD/MM/YYYY)"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #059669;"/>
+                        </VBox>
+                    </HBox>
+                </GridPane>
+            </VBox>
+
+            <!-- CARD 4: THÔNG BÁO -->
+            <VBox spacing="12" styleClass="settings-card"
+                  style="-fx-background-color: white; -fx-background-radius: 10;
+                         -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                <Label text="🔔 THÔNG BÁO"
+                       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #3B82F6;"/>
+                <Separator/>
+
+                <!-- Main Notification Toggle -->
+                <VBox spacing="8"
+                      style="-fx-background-color: #F9FAFB; -fx-padding: 12; -fx-background-radius: 8;">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="notificationsCheckBox"
+                                  style="-fx-font-size: 13px;"/>
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label text="Bật thông báo chung"
+                                   style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1F2937;"/>
+                            <Label text="Cho phép ứng dụng gửi thông báo đến bạn"
+                                   style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"
+                                   wrapText="true"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Sub Options -->
+                <VBox spacing="10" style="-fx-padding: 0 0 0 15;">
+                    <!-- Budget Alerts -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="budgetAlertsCheckBox"
+                                  style="-fx-font-size: 13px;"/>
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label text="Cảnh báo ngân sách"
+                                   style="-fx-font-size: 13px; -fx-text-fill: #1F2937;"/>
+                            <Label text="Nhận thông báo khi chi tiêu vượt ngân sách đã đặt"
+                                   style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"
+                                   wrapText="true"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Recurring Reminders -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="recurringRemindersCheckBox"
+                                  style="-fx-font-size: 13px;"/>
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label text="Nhắc nhở giao dịch định kỳ"
+                                   style="-fx-font-size: 13px; -fx-text-fill: #1F2937;"/>
+                            <Label text="Nhắc bạn về các khoản chi tiêu định kỳ sắp đến hạn"
+                                   style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"
+                                   wrapText="true"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- CARD 5: SAO LƯU -->
+            <VBox spacing="15" styleClass="settings-card"
+                  style="-fx-background-color: white; -fx-background-radius: 10;
+                         -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="💾 SAO LƯU DỮ LIỆU"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #3B82F6;"
+                           HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="openBackupButton"
+                            text="Mở Báo cáo và Sao lưu →"
+                            onAction="#handleOpenBackup"
+                            style="-fx-background-color: #10B981; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-padding: 8 15;
+                                   -fx-background-radius: 5; -fx-cursor: hand;"/>
+                </HBox>
+                <Separator/>
+
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <CheckBox fx:id="autoBackupCheckBox" text="Sao lưu tự động"
+                              style="-fx-font-size: 13px;"/>
+                    <ComboBox fx:id="backupFrequencyComboBox" prefWidth="150"/>
+                </HBox>
+
+                <Label text="Sao lưu tự động sẽ tạo bản backup định kỳ vào thư mục backups/"
+                       style="-fx-text-fill: #9CA3AF; -fx-font-size: 11px; -fx-padding: 0 0 0 5;"
+                       wrapText="true"/>
+            </VBox>
+
+            <!-- Audit Log   -->
+
+            <VBox spacing="15" styleClass="settings-card"
+                  style="-fx-background-color: white; -fx-background-radius: 10;
+             -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="📊 LỊCH HOẠT ĐỘNG"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #3B82F6;"
+                           HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="auditLogButton"
+                            text="Xem Lịch Hoạt Động →"
+                            onAction="#handleOpenAuditLog"
+                            style="-fx-background-color: #9B59B6; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-padding: 8 15;
+                       -fx-background-radius: 5; -fx-cursor: hand;"/>
+                </HBox>
+
+                <Label text="Theo dõi tất cả hành động trong tài khoản (login, giao dịch, cài đặt, v.v.)"
+                       style="-fx-text-fill: #9CA3AF; -fx-font-size: 11px; -fx-padding: 0 0 0 5;"
+                       wrapText="true"/>
+            </VBox>
+
+            <!-- CARD: CÂU HỎI BẢO MẬT -->
+            <VBox spacing="15" styleClass="settings-card"
+                  style="-fx-background-color: white; -fx-background-radius: 10;
+             -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="🔐 CÂU HỎI BẢO MẬT"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #3B82F6;"
+                           HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="manageSecurityQuestionsButton"
+                            text="Quản lý →"
+                            onAction="#handleManageSecurityQuestions"
+                            style="-fx-background-color: #8B5CF6; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-padding: 8 15;
+                       -fx-background-radius: 5; -fx-cursor: hand;"/>
+                </HBox>
+
+                <Separator/>
+
+                <!-- Status Label -->
+                <HBox spacing="10" alignment="CENTER_LEFT" fx:id="securityQuestionsStatusBox"
+                      style="-fx-background-color: #F9FAFB; -fx-padding: 12; -fx-background-radius: 8;">
+                    <Label fx:id="securityQuestionsStatusIcon"
+                           text="⚠"
+                           style="-fx-font-size: 16px;"/>
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label fx:id="securityQuestionsStatusLabel"
+                               text="Chưa thiết lập"
+                               style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1F2937;"/>
+                        <Label fx:id="securityQuestionsDescLabel"
+                               text="Thiết lập câu hỏi bảo mật để khôi phục tài khoản khi quên mật khẩu"
+                               style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"
+                               wrapText="true"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Questions Display (if setup) -->
+                <VBox fx:id="securityQuestionsListBox" spacing="6" visible="false" managed="false">
+                    <Label text="Câu hỏi hiện tại:"
+                           style="-fx-font-size: 12px; -fx-text-fill: #6B7280;"/>
+                    <Label fx:id="question1Display"
+                           text="• Câu hỏi 1..."
+                           style="-fx-font-size: 12px; -fx-text-fill: #374151; -fx-padding: 4 0 0 10;"/>
+                    <Label fx:id="question2Display"
+                           text="• Câu hỏi 2..."
+                           style="-fx-font-size: 12px; -fx-text-fill: #374151; -fx-padding: 0 0 0 10;"/>
+                </VBox>
+
+                <Label text="💡 Câu hỏi bảo mật giúp bạn khôi phục tài khoản nếu quên mật khẩu"
+                       style="-fx-text-fill: #9CA3AF; -fx-font-size: 11px; -fx-padding: 5 0 0 0;"
+                       wrapText="true"/>
+            </VBox>
+
+            <!-- BUTTONS -->
+            <HBox spacing="15" alignment="CENTER" style="-fx-padding: 10 0;">
+                <Button fx:id="saveButton"
+                        text="💾 LƯU CÀI ĐẶT"
+                        onAction="#handleSave"
+                        style="-fx-background-color: #3B82F6; -fx-text-fill: white;
+                               -fx-font-size: 14px; -fx-font-weight: bold;
+                               -fx-padding: 12 40; -fx-background-radius: 5;
+                               -fx-cursor: hand;"/>
+
+                <Button fx:id="resetButton"
+                        text="↺ KHÔI PHỤC MẶC ĐỊNH"
+                        onAction="#handleReset"
+                        style="-fx-background-color: #F3F4F6; -fx-text-fill: #374151;
+                               -fx-font-size: 13px; -fx-font-weight: bold;
+                               -fx-padding: 12 25; -fx-background-radius: 5;
+                               -fx-border-color: #D1D5DB; -fx-border-radius: 5;
+                               -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </ScrollPane>
+
+</VBox>

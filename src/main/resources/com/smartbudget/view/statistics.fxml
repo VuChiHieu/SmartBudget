@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.smartbudget.controller.StatisticsController"
+            prefWidth="1200" prefHeight="800"
+            style="-fx-background-color: #F9FAFB;"
+            stylesheets="@statistics.css">
+
+    <!-- TOP: Header - FIXED HEIGHT -->
+    <top>
+        <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 20;">
+
+            <!-- Title Row -->
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="📊 THỐNG KÊ PHÂN TÍCH"
+                       style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1F2937;"
+                       HBox.hgrow="ALWAYS"/>
+
+                <ComboBox fx:id="periodComboBox"
+                          style="-fx-pref-width: 180; -fx-pref-height: 35;"/>
+
+                <Button fx:id="refreshButton"
+                        text="🔄 Làm mới"
+                        onAction="#handleRefresh"
+                        style="-fx-background-color: #10B981;
+                              -fx-text-fill: white;
+                              -fx-font-weight: bold;
+                              -fx-padding: 10 20;
+                              -fx-background-radius: 5;
+                              -fx-cursor: hand;"/>
+
+                <Button fx:id="closeButton"
+                        text="✖ Đóng"
+                        onAction="#handleClose"
+                        style="-fx-background-color: #E5E7EB;
+                              -fx-text-fill: #374151;
+                              -fx-font-weight: bold;
+                              -fx-padding: 10 20;
+                              -fx-background-radius: 5;
+                              -fx-cursor: hand;"/>
+            </HBox>
+
+            <Separator/>
+
+            <!-- Summary Cards - COMPACT -->
+            <HBox spacing="15" alignment="CENTER">
+
+                <!-- Tháng này -->
+                <VBox spacing="8" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: linear-gradient(to bottom, #EFF6FF, #DBEAFE);
+                             -fx-padding: 15;
+                             -fx-background-radius: 10;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+
+                    <Label text="THÁNG NÀY"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #3B82F6;"/>
+
+                    <Separator/>
+
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Thu:" style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"/>
+                        <Label fx:id="currentMonthIncomeLabel" text="0 ₫"
+                               style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #10B981;"/>
+                    </HBox>
+
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Chi:" style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"/>
+                        <Label fx:id="currentMonthExpenseLabel" text="0 ₫"
+                               style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #EF4444;"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Dư:" style="-fx-font-size: 11px; -fx-text-fill: #6B7280; -fx-font-weight: bold;"/>
+                        <Label fx:id="currentMonthBalanceLabel" text="0 ₫"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #3B82F6;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Tháng trước -->
+                <VBox spacing="8" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: linear-gradient(to bottom, #F9FAFB, #F3F4F6);
+                             -fx-padding: 15;
+                             -fx-background-radius: 10;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+
+                    <Label text="THÁNG TRƯỚC"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #6B7280;"/>
+
+                    <Separator/>
+
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Thu:" style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"/>
+                        <Label fx:id="previousMonthIncomeLabel" text="0 ₫"
+                               style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #10B981;"/>
+                    </HBox>
+
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Chi:" style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"/>
+                        <Label fx:id="previousMonthExpenseLabel" text="0 ₫"
+                               style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #EF4444;"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Dư:" style="-fx-font-size: 11px; -fx-text-fill: #6B7280; -fx-font-weight: bold;"/>
+                        <Label fx:id="previousMonthBalanceLabel" text="0 ₫"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #6B7280;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- So sánh -->
+                <VBox spacing="8" HBox.hgrow="ALWAYS" alignment="CENTER"
+                      style="-fx-background-color: linear-gradient(to bottom, #FFFBEB, #FEF3C7);
+                             -fx-padding: 15;
+                             -fx-background-radius: 10;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+
+                    <Label text="THAY ĐỔI"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #F59E0B;"/>
+
+                    <Separator prefWidth="120"/>
+
+                    <Label fx:id="monthChangePercentLabel" text="0%"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #F59E0B;"
+                           wrapText="true" alignment="CENTER" textAlignment="CENTER"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CENTER: TabPane with Scrollable Content -->
+    <center>
+        <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE"
+                 style="-fx-padding: 15;" VBox.vgrow="ALWAYS">
+
+            <!-- TAB 1: MONTHLY STATISTICS -->
+            <Tab text="📈 Thống kê tháng">
+                <ScrollPane fitToWidth="true" style="-fx-background: transparent;">
+                    <VBox spacing="15" style="-fx-padding: 15;">
+
+                        <!-- Line Chart -->
+                        <VBox style="-fx-background-color: white;
+                                     -fx-background-radius: 10;
+                                     -fx-padding: 15;
+                                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+
+                            <Label text="📊 XU HƯỚNG THU CHI THEO THÁNG"
+                                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1F2937;"/>
+
+                            <LineChart fx:id="trendLineChart"
+                                       prefHeight="320"
+                                       createSymbols="true"
+                                       verticalGridLinesVisible="true"
+                                       horizontalGridLinesVisible="true">
+                                <xAxis>
+                                    <CategoryAxis fx:id="trendXAxis" side="BOTTOM"
+                                                  label="📅 Tháng"
+                                                  tickLabelRotation="0"
+                                                  tickLabelsVisible="true"
+                                                  tickMarkVisible="true"
+                                                  autoRanging="true"
+                                                  animated="false"/>
+                                </xAxis>
+                                <yAxis>
+                                    <NumberAxis fx:id="trendYAxis" side="LEFT"
+                                                label="💰 Số tiền (₫)"
+
+                                                autoRanging="true"
+                                                forceZeroInRange="true"
+                                                minorTickVisible="true"
+                                                tickMarkVisible="true"
+                                                tickLabelsVisible="true"
+                                                tickLabelRotation="0"
+                                                animated="false"/>
+                                </yAxis>
+                            </LineChart>
+                        </VBox>
+
+                        <!-- Row 2: Pie Chart & Bar Chart -->
+                        <HBox spacing="15">
+
+                            <!-- Pie Chart -->
+                            <VBox HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color: white;
+                                         -fx-background-radius: 10;
+                                         -fx-padding: 15;
+                                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+
+                                <Label text="📊 CHI TIÊU THEO DANH MỤC"
+                                       style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1F2937;"/>
+
+                                <Label fx:id="categoryInfoLabel" text="Tháng này"
+                                       style="-fx-font-size: 11px; -fx-text-fill: #6B7280; -fx-padding: 0 0 5 0;"/>
+
+                                <PieChart fx:id="categoryPieChart" prefHeight="300"
+                                          legendVisible="false" animated="true"
+                                          labelsVisible="true"/>
+                            </VBox>
+
+                            <!-- Bar Chart -->
+                            <VBox HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color: white;
+                                         -fx-background-radius: 10;
+                                         -fx-padding: 15;
+                                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+
+                                <Label text="📊 SO SÁNH THÁNG NÀY VS THÁNG TRƯỚC"
+                                       style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1F2937;"/>
+
+                                <BarChart fx:id="comparisonBarChart" prefHeight="300"
+                                          legendVisible="true"
+                                          barGap="3" categoryGap="20">
+                                    <xAxis>
+                                        <CategoryAxis fx:id="comparisonXAxis" side="BOTTOM" label="Loại"/>
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis fx:id="comparisonYAxis" side="LEFT"
+                                                    label="Số tiền (₫)"
+                                                    autoRanging="true"
+                                                    forceZeroInRange="true"/>
+                                    </yAxis>
+                                </BarChart>
+                            </VBox>
+                        </HBox>
+
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- TAB 2: WEEKLY ANALYSIS -->
+            <Tab text="📅 Phân tích tuần">
+                <ScrollPane fitToWidth="true" style="-fx-background: transparent;">
+                    <VBox spacing="15" style="-fx-padding: 15;">
+
+                        <!-- Weekly Summary Cards -->
+                        <HBox spacing="12" alignment="CENTER">
+
+                            <VBox spacing="6" HBox.hgrow="ALWAYS" alignment="CENTER"
+                                  style="-fx-background-color: linear-gradient(to bottom, #EFF6FF, #DBEAFE);
+                                         -fx-padding: 15;
+                                         -fx-background-radius: 10;
+                                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+                                <Label text="TUẦN NÀY"
+                                       style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #3B82F6;"/>
+                                <Label fx:id="thisWeekTotalLabel" text="0 ₫"
+                                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1F2937;"/>
+                            </VBox>
+
+                            <VBox spacing="6" HBox.hgrow="ALWAYS" alignment="CENTER"
+                                  style="-fx-background-color: linear-gradient(to bottom, #F9FAFB, #F3F4F6);
+                                         -fx-padding: 15;
+                                         -fx-background-radius: 10;
+                                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+                                <Label text="TUẦN TRƯỚC"
+                                       style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #6B7280;"/>
+                                <Label fx:id="lastWeekTotalLabel" text="0 ₫"
+                                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #6B7280;"/>
+                            </VBox>
+
+                            <VBox spacing="6" HBox.hgrow="ALWAYS" alignment="CENTER"
+                                  style="-fx-background-color: linear-gradient(to bottom, #FFFBEB, #FEF3C7);
+                                         -fx-padding: 15;
+                                         -fx-background-radius: 10;
+                                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+                                <Label text="THAY ĐỔI"
+                                       style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #F59E0B;"/>
+                                <Label fx:id="weekChangePercentLabel" text="0%"
+                                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #F59E0B;"/>
+                            </VBox>
+
+                            <VBox spacing="6" HBox.hgrow="ALWAYS" alignment="CENTER"
+                                  style="-fx-background-color: linear-gradient(to bottom, #F0FDF4, #DCFCE7);
+                                         -fx-padding: 15;
+                                         -fx-background-radius: 10;
+                                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+                                <Label text="TB/NGÀY"
+                                       style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #10B981;"/>
+                                <Label fx:id="avgDailyLabel" text="0 ₫"
+                                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #10B981;"/>
+                            </VBox>
+                        </HBox>
+
+                        <!-- Bar Chart -->
+                        <VBox style="-fx-background-color: white;
+                                     -fx-background-radius: 10;
+                                     -fx-padding: 15;
+                                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+
+                            <Label text="📊 CHI TIÊU THEO NGÀY TRONG TUẦN"
+                                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1F2937;"/>
+
+                            <BarChart fx:id="weeklyBarChart"
+                                      legendVisible="true"
+                                      prefHeight="300"
+                                      barGap="5"
+                                      categoryGap="10">
+                                <xAxis>
+                                    <CategoryAxis fx:id="weeklyXAxis" side="BOTTOM"
+                                                  label="📅 Ngày trong tuần"
+                                                  tickMarkVisible="true"
+                                                  autoRanging="true"/>
+                                </xAxis>
+                                <yAxis>
+                                    <NumberAxis fx:id="weeklyYAxis" side="LEFT"
+                                                label="💰 Chi tiêu (₫)"
+                                                autoRanging="true"
+                                                forceZeroInRange="true"
+                                                minorTickVisible="true"
+                                                tickMarkVisible="true"
+                                                tickLabelRotation="0"/>
+                                </yAxis>
+                            </BarChart>
+                        </VBox>
+
+                        <!-- Weekly Analysis - New Card Style -->
+                        <VBox spacing="12" style="-fx-background-color: white;
+                                     -fx-background-radius: 10;
+                                     -fx-padding: 20;
+                                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+
+                            <Label text="📝 PHÂN TÍCH CHI TIẾT TUẦN"
+                                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1F2937;"/>
+
+                            <Separator/>
+
+                            <!-- Analysis Container -->
+                            <VBox fx:id="weeklyAnalysisContainer" spacing="10"/>
+
+                        </VBox>
+
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- TAB 3: SMART INSIGHTS -->
+            <Tab text="🤖 Gợi ý thông minh">
+                <ScrollPane fitToWidth="true" style="-fx-background: transparent;">
+                    <VBox spacing="15" style="-fx-padding: 15;">
+
+                        <!-- Info Box - ENHANCED VERSION -->
+                        <HBox spacing="15" alignment="CENTER_LEFT"
+                              style="-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #667eea 0%, #764ba2 100%);
+             -fx-padding: 25 20;
+             -fx-background-radius: 12;
+             -fx-effect: dropshadow(gaussian, rgba(102, 126, 234, 0.4), 15, 0, 0, 6);">
+
+                            <!-- Robot Icon Container -->
+                            <StackPane style="-fx-background-color: rgba(255, 255, 255, 0.2);
+                      -fx-background-radius: 50;
+                      -fx-padding: 15;
+                      -fx-min-width: 70; -fx-min-height: 70;
+                      -fx-max-width: 70; -fx-max-height: 70;
+                      -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 3);">
+                                <Label text="🤖" style="-fx-font-size: 40px;"/>
+                            </StackPane>
+
+                            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                <!-- Main Title -->
+                                <Label text="HỆ THỐNG PHÂN TÍCH THÔNG MINH"
+                                       style="-fx-font-size: 20px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: white;
+                      -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 3, 0, 0, 1);"/>
+
+                                <!-- Subtitle -->
+                                <Label text="Powered by AI 🚀"
+                                       style="-fx-font-size: 12px;
+                      -fx-font-weight: 600;
+                      -fx-text-fill: rgba(255,255,255,0.85);
+                      -fx-font-style: italic;"/>
+
+                                <!-- Description Box -->
+                                <HBox style="-fx-background-color: rgba(255, 255, 255, 0.15);
+                     -fx-padding: 10 15;
+                     -fx-background-radius: 8;
+                     -fx-border-color: rgba(255, 255, 255, 0.3);
+                     -fx-border-width: 1;
+                     -fx-border-radius: 8;">
+                                    <Label text="Dựa trên dữ liệu giao dịch của bạn, hệ thống sẽ đưa ra những phân tích và gợi ý để giúp bạn quản lý tài chính tốt hơn."
+                                           wrapText="true"
+                                           style="-fx-font-size: 13px;
+                          -fx-text-fill: white;
+                          -fx-line-spacing: 2px;"/>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+
+                        <!-- Insights Container -->
+                        <VBox fx:id="insightsContainer" spacing="12"/>
+
+                        <!-- Legend -->
+                        <HBox spacing="15" alignment="CENTER"
+                              style="-fx-background-color: #F9FAFB;
+                                     -fx-padding: 12;
+                                     -fx-background-radius: 8;
+                                     -fx-border-color: #E5E7EB;
+                                     -fx-border-width: 1;
+                                     -fx-border-radius: 8;">
+                            <Label text="✅ Tốt" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #10B981;"/>
+                            <Separator orientation="VERTICAL"/>
+                            <Label text="ℹ Thông tin" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #3B82F6;"/>
+                            <Separator orientation="VERTICAL"/>
+                            <Label text="⚠ Cảnh báo" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #F59E0B;"/>
+                            <Separator orientation="VERTICAL"/>
+                            <Label text="🚨 Nguy hiểm" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #EF4444;"/>
+                        </HBox>
+
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>

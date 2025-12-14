@@ -1,0 +1,33 @@
+/* statistics.css */
+
+/* Axis tick labels - ALL variants */
+.axis-tick-label,
+.chart-content .axis-tick-label,
+.axis .axis-tick-label {
+    -fx-fill: #1F2937 !important;
+    -fx-font-size: 12px !important;
+    -fx-font-weight: normal !important;
+}
+
+/* Axis title labels */
+.axis-label,
+.chart-content .axis-label {
+    -fx-text-fill: #1F2937 !important;
+    -fx-font-size: 13px !important;
+    -fx-font-weight: bold !important;
+}
+
+/* Ensure Text nodes inside axis are visible */
+.axis Text {
+    -fx-fill: #1F2937 !important;
+}
+
+/* NumberAxis specific */
+.axis.number-axis .axis-tick-label {
+    -fx-fill: #1F2937 !important;
+}
+
+/* CategoryAxis specific */
+.axis.category-axis .axis-tick-label {
+    -fx-fill: #1F2937 !important;
+}

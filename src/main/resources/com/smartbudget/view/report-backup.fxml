@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smartbudget.controller.ReportBackupController"
+      prefWidth="800" prefHeight="650"
+      spacing="0"
+      style="-fx-background-color: #F3F4F6;">
+
+    <!-- HEADER -->
+    <HBox alignment="CENTER_LEFT" spacing="15"
+          style="-fx-background-color: #3B82F6; -fx-padding: 20;">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="📊 BÁO CÁO &amp; SAO LƯU"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Xuất báo cáo PDF và sao lưu dữ liệu"
+                   style="-fx-font-size: 12px; -fx-text-fill: #DBEAFE;"/>
+        </VBox>
+        <Button fx:id="closeButton"
+                text="✕ Đóng"
+                onAction="#handleClose"
+                style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;
+                       -fx-cursor: hand;"/>
+    </HBox>
+
+    <!-- TAB PANE -->
+    <TabPane VBox.vgrow="ALWAYS" style="-fx-padding: 0;">
+
+        <!-- ==================== TAB 1: BÁO CÁO ==================== -->
+        <Tab text="📄 Xuất Báo Cáo PDF" closable="false">
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                <VBox spacing="20" style="-fx-padding: 20;">
+
+                    <!-- Card: Cấu hình báo cáo -->
+                    <VBox spacing="15"
+                          style="-fx-background-color: white; -fx-background-radius: 10;
+                                 -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                        <Label text="CẤU HÌNH BÁO CÁO"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1F2937;"/>
+
+                        <Separator/>
+
+                        <!-- Loại báo cáo -->
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="Loại báo cáo:" prefWidth="150"
+                                   style="-fx-font-weight: bold;"/>
+                            <ComboBox fx:id="reportTypeComboBox" prefWidth="250"/>
+                        </HBox>
+
+                        <!-- Theo tháng -->
+                        <HBox fx:id="monthYearBox" spacing="15" alignment="CENTER_LEFT">
+                            <Label text="Chọn tháng/năm:" prefWidth="150"
+                                   style="-fx-font-weight: bold;"/>
+                            <ComboBox fx:id="monthComboBox" prefWidth="120"/>
+                            <ComboBox fx:id="yearComboBox" prefWidth="100"/>
+                        </HBox>
+
+                        <!-- Khoảng thời gian tùy chọn -->
+                        <HBox fx:id="customDateBox" spacing="15" alignment="CENTER_LEFT"
+                              visible="false" managed="false">
+                            <Label text="Từ ngày:" prefWidth="150"
+                                   style="-fx-font-weight: bold;"/>
+                            <DatePicker fx:id="startDatePicker" prefWidth="150"/>
+                            <Label text="Đến ngày:" style="-fx-font-weight: bold;"/>
+                            <DatePicker fx:id="endDatePicker" prefWidth="150"/>
+                        </HBox>
+
+                        <Separator/>
+
+                        <!-- Buttons -->
+                        <HBox spacing="15" alignment="CENTER">
+                            <Button fx:id="exportPdfButton"
+                                    text="📥 XUẤT BÁO CÁO PDF"
+                                    onAction="#handleExportPdf"
+                                    style="-fx-background-color: #10B981; -fx-text-fill: white;
+                                           -fx-font-size: 14px; -fx-font-weight: bold;
+                                           -fx-padding: 12 30; -fx-background-radius: 5;
+                                           -fx-cursor: hand;"/>
+
+                            <Button fx:id="openReportsFolderButton"
+                                    text="📁 Mở thư mục Reports"
+                                    onAction="#handleOpenReportsFolder"
+                                    style="-fx-background-color: #6B7280; -fx-text-fill: white;
+                                           -fx-font-size: 13px; -fx-padding: 12 20;
+                                           -fx-background-radius: 5; -fx-cursor: hand;"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Info box -->
+                    <VBox spacing="10"
+                          style="-fx-background-color: #DBEAFE; -fx-background-radius: 10;
+                                 -fx-padding: 15; -fx-border-color: #3B82F6;
+                                 -fx-border-radius: 10; -fx-border-width: 1;">
+                        <Label text="ℹ Thông tin báo cáo PDF:"
+                               style="-fx-font-weight: bold; -fx-text-fill: #1E40AF;"/>
+                        <Label text="• Báo cáo bao gồm: Tổng quan thu chi, phân tích theo danh mục, chi tiết giao dịch"
+                               style="-fx-text-fill: #1E40AF; -fx-font-size: 12px;"
+                               wrapText="true"/>
+                        <Label text="• File PDF được lưu tại thư mục 'reports' trong thư mục ứng dụng"
+                               style="-fx-text-fill: #1E40AF; -fx-font-size: 12px;"
+                               wrapText="true"/>
+                        <Label text="• Có thể mở file PDF bằng bất kỳ trình đọc PDF nào"
+                               style="-fx-text-fill: #1E40AF; -fx-font-size: 12px;"
+                               wrapText="true"/>
+                    </VBox>
+
+                </VBox>
+            </ScrollPane>
+        </Tab>
+
+        <!-- ==================== TAB 2: SAO LƯU ==================== -->
+        <Tab text="💾 Sao Lưu &amp; Khôi Phục" closable="false">
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                <VBox spacing="20" style="-fx-padding: 20;">
+
+                    <!-- Card: Sao lưu -->
+                    <VBox spacing="15"
+                          style="-fx-background-color: white; -fx-background-radius: 10;
+                                 -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="SAO LƯU DỮ LIỆU"
+                                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1F2937;"
+                                   HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lastBackupLabel"
+                                   text="Chưa có bản sao lưu"
+                                   style="-fx-font-size: 12px; -fx-text-fill: #F59E0B;"/>
+                        </HBox>
+
+                        <Separator/>
+
+                        <HBox spacing="15" alignment="CENTER">
+                            <VBox spacing="8" alignment="CENTER" HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color: #F0FDF4; -fx-padding: 20;
+                                         -fx-background-radius: 8; -fx-border-color: #10B981;
+                                         -fx-border-radius: 8;">
+                                <Label text="💾" style="-fx-font-size: 32px;"/>
+                                <Label text="Database (.db)"
+                                       style="-fx-font-weight: bold; -fx-text-fill: #166534;"/>
+                                <Label text="Sao lưu toàn bộ database"
+                                       style="-fx-font-size: 11px; -fx-text-fill: #166534;"/>
+                                <Button fx:id="backupDbButton"
+                                        text="Sao lưu DB"
+                                        onAction="#handleBackupDatabase"
+                                        style="-fx-background-color: #10B981; -fx-text-fill: white;
+                                               -fx-font-weight: bold; -fx-padding: 8 20;
+                                               -fx-background-radius: 5; -fx-cursor: hand;"/>
+                            </VBox>
+
+                            <VBox spacing="8" alignment="CENTER" HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color: #FEF3C7; -fx-padding: 20;
+                                         -fx-background-radius: 8; -fx-border-color: #F59E0B;
+                                         -fx-border-radius: 8;">
+                                <Label text="📋" style="-fx-font-size: 32px;"/>
+                                <Label text="JSON Export"
+                                       style="-fx-font-weight: bold; -fx-text-fill: #92400E;"/>
+                                <Label text="Xuất dữ liệu dạng JSON"
+                                       style="-fx-font-size: 11px; -fx-text-fill: #92400E;"/>
+                                <Button fx:id="backupJsonButton"
+                                        text="Xuất JSON"
+                                        onAction="#handleBackupJson"
+                                        style="-fx-background-color: #F59E0B; -fx-text-fill: white;
+                                               -fx-font-weight: bold; -fx-padding: 8 20;
+                                               -fx-background-radius: 5; -fx-cursor: hand;"/>
+                            </VBox>
+
+                            <VBox spacing="8" alignment="CENTER" HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color: #DBEAFE; -fx-padding: 20;
+                                         -fx-background-radius: 8; -fx-border-color: #3B82F6;
+                                         -fx-border-radius: 8;">
+                                <Label text="📂" style="-fx-font-size: 32px;"/>
+                                <Label text="Lưu đến thư mục"
+                                       style="-fx-font-weight: bold; -fx-text-fill: #1E40AF;"/>
+                                <Label text="Chọn vị trí lưu file"
+                                       style="-fx-font-size: 11px; -fx-text-fill: #1E40AF;"/>
+                                <Button fx:id="backupToFolderButton"
+                                        text="Chọn thư mục"
+                                        onAction="#handleBackupToFolder"
+                                        style="-fx-background-color: #3B82F6; -fx-text-fill: white;
+                                               -fx-font-weight: bold; -fx-padding: 8 20;
+                                               -fx-background-radius: 5; -fx-cursor: hand;"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Card: Khôi phục -->
+                    <VBox spacing="15"
+                          style="-fx-background-color: white; -fx-background-radius: 10;
+                                 -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                        <Label text="KHÔI PHỤC DỮ LIỆU"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1F2937;"/>
+
+                        <Separator/>
+
+                        <HBox spacing="15" alignment="CENTER">
+                            <Button fx:id="restoreButton"
+                                    text="📥 KHÔI PHỤC TỪ FILE BACKUP"
+                                    onAction="#handleRestore"
+                                    style="-fx-background-color: #EF4444; -fx-text-fill: white;
+                                           -fx-font-size: 14px; -fx-font-weight: bold;
+                                           -fx-padding: 12 30; -fx-background-radius: 5;
+                                           -fx-cursor: hand;"/>
+
+                            <Button fx:id="openBackupsFolderButton"
+                                    text="📁 Mở thư mục Backups"
+                                    onAction="#handleOpenBackupsFolder"
+                                    style="-fx-background-color: #6B7280; -fx-text-fill: white;
+                                           -fx-font-size: 13px; -fx-padding: 12 20;
+                                           -fx-background-radius: 5; -fx-cursor: hand;"/>
+                        </HBox>
+
+                        <!-- Warning box -->
+                        <VBox spacing="5"
+                              style="-fx-background-color: #FEE2E2; -fx-padding: 10;
+                                     -fx-background-radius: 5; -fx-border-color: #EF4444;
+                                     -fx-border-radius: 5;">
+                            <Label text="⚠ Lưu ý quan trọng:"
+                                   style="-fx-font-weight: bold; -fx-text-fill: #991B1B;"/>
+                            <Label text="Khôi phục sẽ thay thế toàn bộ dữ liệu hiện tại. Hãy sao lưu trước khi khôi phục!"
+                                   style="-fx-text-fill: #991B1B; -fx-font-size: 12px;"
+                                   wrapText="true"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Card: Lịch sử backup -->
+                    <VBox spacing="15"
+                          style="-fx-background-color: white; -fx-background-radius: 10;
+                                 -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                        <Label text="LỊCH SỬ SAO LƯU"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1F2937;"/>
+
+                        <Separator/>
+
+                        <TableView fx:id="backupHistoryTable" prefHeight="200">
+                            <columns>
+                                <TableColumn fx:id="backupDateColumn" text="Thời gian" prefWidth="150"/>
+                                <TableColumn fx:id="backupTypeColumn" text="Loại" prefWidth="80"/>
+                                <TableColumn fx:id="backupSizeColumn" text="Kích thước" prefWidth="100"/>
+                                <TableColumn fx:id="backupStatusColumn" text="Trạng thái" prefWidth="100"/>
+                                <TableColumn fx:id="backupFileColumn" text="File" prefWidth="180"/>
+                                <TableColumn fx:id="backupActionColumn" text="Thao tác" prefWidth="120"/>
+                            </columns>
+
+                            <placeholder>
+                                <VBox alignment="CENTER" spacing="10" style="-fx-padding: 30;">
+                                    <Label text="💾" style="-fx-font-size: 36px;"/>
+                                    <Label text="Chưa có bản sao lưu nào"
+                                           style="-fx-font-size: 14px; -fx-text-fill: #6B7280;"/>
+                                </VBox>
+                            </placeholder>
+                        </TableView>
+                    </VBox>
+
+                </VBox>
+            </ScrollPane>
+        </Tab>
+
+    </TabPane>
+
+</VBox>

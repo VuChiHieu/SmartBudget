@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smartbudget.controller.AuditLogController"
+      prefWidth="1000" prefHeight="700"
+      spacing="0"
+      styleClass="audit-log-root"
+      style="-fx-background-color: #F3F4F6;">
+
+    <!-- HEADER -->
+    <HBox alignment="CENTER_LEFT" spacing="15"
+          style="-fx-background-color: #3B82F6; -fx-padding: 20;">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="📊 LỊCH HOẠT ĐỘNG"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Theo dõi tất cả hành động trong tài khoản"
+                   style="-fx-font-size: 12px; -fx-text-fill: #DBEAFE;"/>
+        </VBox>
+        <Label fx:id="totalLogsLabel" text="Tổng: 0"
+               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        <Button fx:id="closeButton"
+                text="✕ Đóng"
+                onAction="#handleClose"
+                style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;
+                       -fx-cursor: hand;"/>
+    </HBox>
+
+    <!-- FILTERS -->
+    <VBox spacing="15" style="-fx-background-color: white;
+                             -fx-padding: 15;
+                             -fx-border-color: #E5E7EB;
+                             -fx-border-width: 0 0 1 0;">
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <!-- Filter Combo -->
+            <VBox spacing="5" prefWidth="200">
+                <Label text="Lọc theo hành động:"
+                       style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"/>
+                <ComboBox fx:id="filterComboBox" prefWidth="Infinity"
+                          style="-fx-font-size: 12px;"/>
+            </VBox>
+
+            <!-- Date Range -->
+            <VBox spacing="5" prefWidth="180">
+                <Label text="Từ ngày:"
+                       style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"/>
+                <DatePicker fx:id="startDatePicker"
+                            style="-fx-font-size: 12px;"/>
+            </VBox>
+
+            <VBox spacing="5" prefWidth="180">
+                <Label text="Đến ngày:"
+                       style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"/>
+                <DatePicker fx:id="endDatePicker"
+                            style="-fx-font-size: 12px;"/>
+            </VBox>
+
+            <!-- Search -->
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Tìm kiếm:"
+                       style="-fx-font-size: 11px; -fx-text-fill: #6B7280;"/>
+                <TextField fx:id="searchField"
+                           promptText="Tìm theo hành động, loại, chi tiết..."
+                           style="-fx-font-size: 12px;"/>
+            </VBox>
+
+            <!-- Buttons -->
+            <HBox spacing="10" alignment="CENTER">
+                <Button fx:id="refreshButton"
+                        text="🔄 Làm mới"
+                        onAction="#handleRefresh"
+                        style="-fx-background-color: #3B82F6; -fx-text-fill: white;
+                               -fx-font-weight: bold; -fx-padding: 8 15;
+                               -fx-background-radius: 5; -fx-cursor: hand;"/>
+
+                <Button fx:id="exportButton"
+                        text="💾 Xuất CSV"
+                        onAction="#handleExport"
+                        style="-fx-background-color: #10B981; -fx-text-fill: white;
+                               -fx-font-weight: bold; -fx-padding: 8 15;
+                               -fx-background-radius: 5; -fx-cursor: hand;"/>
+
+                <Button fx:id="cleanupButton"
+                        text="🗑 Dọn dẹp"
+                        onAction="#handleCleanup"
+                        style="-fx-background-color: #F59E0B; -fx-text-fill: white;
+                               -fx-font-weight: bold; -fx-padding: 8 15;
+                               -fx-background-radius: 5; -fx-cursor: hand;"/>
+            </HBox>
+        </HBox>
+    </VBox>
+
+    <!-- TABLE -->
+    <TableView fx:id="auditTable" VBox.vgrow="ALWAYS"
+               style="-fx-font-size: 12px;">
+
+        <columns>
+            <!-- Time Column -->
+            <TableColumn fx:id="timeColumn" text="Thời gian" prefWidth="150"
+                         style="-fx-alignment: CENTER_LEFT;"/>
+
+            <!-- Action Column -->
+            <TableColumn fx:id="actionColumn" text="Hành động" prefWidth="180"
+                         style="-fx-alignment: CENTER_LEFT;"/>
+
+            <!-- Entity Column -->
+            <TableColumn fx:id="entityColumn" text="Loại" prefWidth="100"
+                         style="-fx-alignment: CENTER_LEFT;"/>
+
+            <!-- Details Column -->
+            <TableColumn fx:id="detailsColumn" text="Chi tiết" prefWidth="300"
+                         style="-fx-alignment: CENTER_LEFT;"/>
+
+            <!-- View Details Column -->
+            <TableColumn fx:id="viewColumn" text="Xem" prefWidth="80"
+                         style="-fx-alignment: CENTER;"/>
+            <!-- Delete  -->
+            <TableColumn fx:id="deleteColumn" text="Xóa" prefWidth="80"
+                         style="-fx-alignment: CENTER;"/>
+        </columns>
+
+        <!-- Empty message -->
+        <placeholder>
+            <VBox alignment="CENTER" spacing="10" style="-fx-padding: 50;">
+                <Label text="📭 Không có dữ liệu"
+                       style="-fx-font-size: 16px; -fx-text-fill: #9CA3AF;"/>
+                <Label text="Không tìm thấy hành động nào phù hợp với bộ lọc"
+                       style="-fx-font-size: 12px; -fx-text-fill: #D1D5DB;"/>
+            </VBox>
+        </placeholder>
+    </TableView>
+
+    <!-- INFO FOOTER -->
+    <VBox spacing="8" style="-fx-background-color: #EFF6FF;
+                            -fx-padding: 15;
+                            -fx-border-color: #BFDBFE;
+                            -fx-border-width: 1 0 0 0;">
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label text="ℹ Thông tin:"
+                   style="-fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: #1E40AF;"/>
+
+            <Label text="• Double-click hàng để xem chi tiết đầy đủ"
+                   style="-fx-font-size: 11px; -fx-text-fill: #1E40AF;"/>
+
+            <Label text="• Dọn dẹp: Xóa log cũ hơn 90 ngày"
+                   style="-fx-font-size: 11px; -fx-text-fill: #1E40AF;"/>
+
+            <Label text="• Xuất CSV: Lưu dữ liệu để phân tích"
+                   style="-fx-font-size: 11px; -fx-text-fill: #1E40AF;"/>
+        </HBox>
+    </VBox>
+
+</VBox>

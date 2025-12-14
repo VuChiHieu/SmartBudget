@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smartbudget.controller.BudgetManagerController"
+      spacing="15"
+      style="-fx-background-color: white; -fx-padding: 20;"
+      prefWidth="1100" prefHeight="650">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="QUẢN LÝ NGÂN SÁCH"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1F2937;"
+               HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="refreshButton"
+                text="Làm mới"
+                onAction="#handleRefresh"
+                style="-fx-background-color: #10B981;
+                      -fx-text-fill: white;
+                      -fx-font-weight: bold;
+                      -fx-padding: 10 20;
+                      -fx-background-radius: 5;
+                      -fx-cursor: hand;
+                      -fx-font-size: 13px;"/>
+
+        <Button fx:id="addButton"
+                text="+ Thêm ngân sách"
+                onAction="#handleAdd"
+                style="-fx-background-color: #3B82F6;
+                      -fx-text-fill: white;
+                      -fx-font-weight: bold;
+                      -fx-padding: 10 20;
+                      -fx-background-radius: 5;
+                      -fx-cursor: hand;
+                      -fx-font-size: 13px;"/>
+
+        <Button fx:id="closeButton"
+                text="Đóng"
+                onAction="#handleClose"
+                style="-fx-background-color: #E5E7EB;
+                      -fx-text-fill: #374151;
+                      -fx-font-weight: bold;
+                      -fx-padding: 10 20;
+                      -fx-background-radius: 5;
+                      -fx-cursor: hand;
+                      -fx-font-size: 13px;"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Summary Cards -->
+    <HBox spacing="15" alignment="CENTER">
+        <!-- Card 1: Total Budget -->
+        <VBox alignment="CENTER" spacing="8"
+              style="-fx-background-color: linear-gradient(to bottom, #EEF2FF, #E0E7FF);
+                     -fx-padding: 20;
+                     -fx-background-radius: 10;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);"
+              HBox.hgrow="ALWAYS">
+            <Label text="Tổng ngân sách"
+                   style="-fx-font-size: 13px; -fx-text-fill: #6B7280; -fx-font-weight: bold;"/>
+            <Label fx:id="totalBudgetLabel"
+                   text="0 ₫"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #3B82F6;"/>
+            <Label text="đã đặt"
+                   style="-fx-font-size: 11px; -fx-text-fill: #9CA3AF;"/>
+        </VBox>
+
+        <!-- Card 2: Total Spent -->
+        <VBox alignment="CENTER" spacing="8"
+              style="-fx-background-color: linear-gradient(to bottom, #FEF2F2, #FEE2E2);
+                     -fx-padding: 20;
+                     -fx-background-radius: 10;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);"
+              HBox.hgrow="ALWAYS">
+            <Label text="Đã chi tiêu"
+                   style="-fx-font-size: 13px; -fx-text-fill: #6B7280; -fx-font-weight: bold;"/>
+            <Label fx:id="totalSpentLabel"
+                   text="0 ₫"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #EF4444;"/>
+            <Label text="trong kỳ"
+                   style="-fx-font-size: 11px; -fx-text-fill: #9CA3AF;"/>
+        </VBox>
+
+        <!-- Card 3: Remaining -->
+        <VBox alignment="CENTER" spacing="8"
+              style="-fx-background-color: linear-gradient(to bottom, #F0FDF4, #DCFCE7);
+                     -fx-padding: 20;
+                     -fx-background-radius: 10;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);"
+              HBox.hgrow="ALWAYS">
+            <Label text="Còn lại"
+                   style="-fx-font-size: 13px; -fx-text-fill: #6B7280; -fx-font-weight: bold;"/>
+            <Label fx:id="totalRemainingLabel"
+                   text="0 ₫"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #10B981;"/>
+            <Label text="khả dụng"
+                   style="-fx-font-size: 11px; -fx-text-fill: #9CA3AF;"/>
+        </VBox>
+
+        <!-- Card 4: Avg Usage -->
+        <VBox alignment="CENTER" spacing="8"
+              style="-fx-background-color: linear-gradient(to bottom, #FFFBEB, #FEF3C7);
+                     -fx-padding: 20;
+                     -fx-background-radius: 10;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);"
+              HBox.hgrow="ALWAYS">
+            <Label text="Sử dụng TB"
+                   style="-fx-font-size: 13px; -fx-text-fill: #6B7280; -fx-font-weight: bold;"/>
+            <Label fx:id="avgUsageLabel"
+                   text="0%"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #F59E0B;"/>
+            <Label text="trung bình"
+                   style="-fx-font-size: 11px; -fx-text-fill: #9CA3AF;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Table -->
+    <VBox VBox.vgrow="ALWAYS"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 10;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+
+        <TableView fx:id="budgetTable" VBox.vgrow="ALWAYS"
+                   style="-fx-background-color: transparent;">
+            <columns>
+                <TableColumn fx:id="categoryColumn"
+                             text="Danh mục"
+                             prefWidth="140"/>
+                <TableColumn fx:id="amountColumn"
+                             text="Ngân sách"
+                             prefWidth="120"/>
+                <TableColumn fx:id="spentColumn"
+                             text="Đã chi"
+                             prefWidth="120"/>
+                <TableColumn fx:id="remainingColumn"
+                             text="Còn lại"
+                             prefWidth="120"/>
+                <TableColumn fx:id="periodColumn"
+                             text="Chu kỳ"
+                             prefWidth="150"/>
+                <TableColumn fx:id="progressColumn"
+                             text="Tiến độ"
+                             prefWidth="130"/>
+                <TableColumn fx:id="statusColumn"
+                             text="Trạng thái"
+                             prefWidth="120"/>
+                <TableColumn fx:id="actionColumn"
+                             text="Thao tác"
+                             prefWidth="200"/>
+            </columns>
+
+            <placeholder>
+                <VBox alignment="CENTER" spacing="15" style="-fx-padding: 60;">
+                    <Label text="📊" style="-fx-font-size: 64px;"/>
+                    <Label text="Chưa có ngân sách nào"
+                           style="-fx-font-size: 18px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #6B7280;"/>
+                    <Label text="Bấm nút 'Thêm ngân sách' để bắt đầu quản lý chi tiêu hiệu quả"
+                           style="-fx-font-size: 13px; -fx-text-fill: #9CA3AF;"/>
+                </VBox>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+    <!-- Footer Info -->
+    <HBox spacing="10" alignment="CENTER"
+          style="-fx-background-color: #EFF6FF;
+                 -fx-padding: 12;
+                 -fx-background-radius: 8;
+                 -fx-border-color: #BFDBFE;
+                 -fx-border-width: 1;
+                 -fx-border-radius: 8;">
+        <Label text="💡" style="-fx-font-size: 16px;"/>
+        <Label text="Mẹo: Đặt ngân sách hợp lý giúp bạn kiểm soát chi tiêu hiệu quả. Hệ thống sẽ tự động cảnh báo khi gần đạt ngưỡng!"
+               style="-fx-font-size: 12px; -fx-text-fill: #3B82F6; -fx-font-weight: bold;"/>
+    </HBox>
+
+</VBox>
