@@ -113,6 +113,7 @@
           <vendor>SmartBudget Team</vendor>
           <copyright>Copyright © 2025 SmartBudget</copyright>
           <description>${project.description}</description>
+          <icon>${project.basedir}/src/main/resources/com/smartbudget/images/app_icon.ico</icon>
           <input>${project.build.directory}/libs</input>
           <mainJar>SmartBudget-${project.version}.jar</mainJar>
           <mainClass>${mainClass}</mainClass>
