@@ -13,9 +13,9 @@
 
 ### 🚀 Phiên bản mới nhất: **v1.0.0** (December 2025)
 
-| Nền tảng | File | Kích thước | Link tải |
-|:---------|:-----|:-----------|:---------|
-| 🪟 Windows 10/11 (64-bit) | SmartBudget-1.0.0.exe | ~100 MB    | [📥 Tải về](https://drive.google.com/file/d/1l_H6ziiTdCjmENgHaxXlDtoOITht0BuG/view?usp=drive_link) |
+| Nền tảng | File                  | Kích thước | Link tải      |
+|:---------|:----------------------|:-----------|:--------------|
+| 🪟 Windows 10/11 (64-bit) | SmartBudget-1.0.1.exe | ~100 MB    | [📥 Tải về](https://drive.google.com/file/d/1Te45eAdY3x1brhl_Phq4O5fn6KN_DFQE/view?usp=sharing) |
 
 > **Lưu ý:** File .exe đã tích hợp sẵn Java Runtime, không cần cài đặt Java!
 
